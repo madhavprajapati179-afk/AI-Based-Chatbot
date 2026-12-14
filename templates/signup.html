@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Create Account | My AI Chatbot</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='auth.css') }}"
+    />
+  </head>
+
+  <body>
+    <div class="auth-container">
+      <!-- Left Side -->
+      <div class="auth-left">
+        <div class="brand">
+          <span class="brand-icon">🤖</span>
+          <span>My AI Chatbot</span>
+        </div>
+
+        <div class="welcome-content">
+          <h1>Your Smart AI Assistant</h1>
+
+          <p>
+            Start a new conversation, explore ideas and experience intelligent
+            chatbot assistance.
+          </p>
+
+          <div class="feature">
+            <span>✦</span>
+            Smart Conversations
+          </div>
+
+          <div class="feature">
+            <span>✦</span>
+            Personal Chat History
+          </div>
+
+          <div class="feature">
+            <span>✦</span>
+            Simple and Easy Experience
+          </div>
+        </div>
+
+        <div class="left-footer">AI-Based Chatbot Project</div>
+      </div>
+
+      <!-- Right Side -->
+      <div class="auth-right">
+        <div class="signup-card">
+          <div class="form-heading">
+            <span class="form-icon">✦</span>
+
+            <h2>Create Account</h2>
+
+            <p>Sign up to get started with your AI chatbot.</p>
+          </div>
+          <!-- Signup Success / Error Messages -->
+          {% with messages = get_flashed_messages(with_categories=true) %} {%
+          for category, message in messages %}
+
+          <div class="alert {{ category }}">{{ message }}</div>
+
+          {% endfor %} {% endwith %}
+
+          <form action="/signup" method="POST">
+            <div class="form-group">
+              <label for="full_name">Full Name</label>
+
+              <input
+                type="text"
+                id="full_name"
+                name="full_name"
+                placeholder="Enter your full name"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="username">Username</label>
+
+              <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Choose a username"
+                minlength="3"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address</label>
+
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="password">Password</label>
+
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Create a password"
+                minlength="8"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="confirm_password"> Confirm Password </label>
+
+              <input
+                type="password"
+                id="confirm_password"
+                name="confirm_password"
+                placeholder="Enter password again"
+                minlength="8"
+                required
+              />
+            </div>
+
+            <button type="submit" class="auth-button">Create Account →</button>
+          </form>
+
+          <div class="login-link">
+            Already have an account?
+
+            <a href="/login">Login</a>
+          </div>
+
+          <div class="security-note">
+            🔒 Your account information is protected.
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

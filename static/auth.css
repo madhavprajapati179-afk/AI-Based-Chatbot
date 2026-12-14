@@ -1,0 +1,297 @@
+/* =================================
+   1. BASIC RESET
+================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  background: #080f20;
+}
+
+/* =================================   
+   2. MAIN CONTAINER
+================================= */
+
+.auth-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* =================================
+   3. LEFT SECTION
+================================= */
+
+.auth-left {
+  width: 45%;
+  padding: 45px;
+  background: linear-gradient(145deg, #111e3b, #172c55, #243b80);
+
+  color: white;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.brand-icon {
+  font-size: 32px;
+}
+
+.welcome-content {
+  max-width: 440px;
+}
+
+.welcome-content h1 {
+  font-size: 43px;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.welcome-content p {
+  color: #cbd5e1;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.feature {
+  margin: 17px 0;
+  color: #e2e8f0;
+  font-size: 15px;
+}
+
+.feature span {
+  color: #60a5fa;
+  margin-right: 10px;
+}
+
+.left-footer {
+  color: #a5b4fc;
+  font-size: 13px;
+}
+
+/* =================================
+   4. RIGHT SECTION
+================================= */
+
+.auth-right {
+  width: 55%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 20px;
+  background: #080f20;
+}
+
+/* =================================
+   5. SIGNUP CARD
+================================= */
+
+.signup-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 35px;
+  background: #111c32;
+  border: 1px solid #293955;
+  border-radius: 18px;
+
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+}
+
+/* =================================
+   6. FORM HEADING
+================================= */
+
+.form-heading {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.form-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 45px;
+  height: 45px;
+
+  border-radius: 12px;
+
+  background: #243b80;
+  color: #93c5fd;
+
+  font-size: 25px;
+  margin-bottom: 15px;
+}
+
+.form-heading h2 {
+  color: white;
+  font-size: 27px;
+  margin-bottom: 9px;
+}
+
+.form-heading p {
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* =================================
+   7. INPUT FIELDS
+================================= */
+
+.form-group {
+  margin-bottom: 17px;
+}
+
+.form-group label {
+  display: block;
+  color: #e2e8f0;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 13px;
+
+  background: #0b1529;
+
+  border: 1px solid #334155;
+  border-radius: 8px;
+
+  color: white;
+  font-size: 14px;
+
+  outline: none;
+  transition: 0.3s;
+}
+
+.form-group input::placeholder {
+  color: #64748b;
+}
+
+.form-group input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* =================================
+   8. SIGNUP BUTTON
+================================= */
+
+.auth-button {
+  width: 100%;
+  padding: 14px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: linear-gradient(90deg, #2563eb, #6366f1);
+
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+
+  cursor: pointer;
+  transition: 0.3s;
+
+  margin-top: 8px;
+}
+
+.auth-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 20px rgba(59, 130, 246, 0.3);
+}
+
+/* =================================
+   9. LOGIN LINK
+================================= */
+
+.login-link {
+  text-align: center;
+  color: #94a3b8;
+  font-size: 13px;
+  margin-top: 23px;
+}
+
+.login-link a {
+  color: #60a5fa;
+  text-decoration: none;
+  font-weight: bold;
+  margin-left: 5px;
+}
+
+.login-link a:hover {
+  text-decoration: underline;
+}
+
+/* =================================
+   10. SECURITY NOTE
+================================= */
+
+.security-note {
+  text-align: center;
+  color: #64748b;
+  font-size: 11px;
+  margin-top: 22px;
+}
+
+/* =================================
+   11. MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 850px) {
+  .auth-left {
+    display: none;
+  }
+
+  .auth-right {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .signup-card {
+    padding: 25px 20px;
+  }
+
+  .form-heading h2 {
+    font-size: 23px;
+  }
+}
+/* Signup Success and Error Messages */
+
+.alert {
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.alert.success {
+  background: #123d2b;
+  color: #86efac;
+  border: 1px solid #166534;
+}
+
+.alert.error {
+  background: #451a1a;
+  color: #fca5a5;
+  border: 1px solid #991b1b;
+}

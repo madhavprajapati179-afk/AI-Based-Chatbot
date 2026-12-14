@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Settings - My AI Chatbot</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        overflow-y: auto;
+      }
+      .settings-container {
+        max-width: 850px;
+        margin: 30px auto;
+        padding: 25px;
+        color: white;
+
+        /* Scroll Settings */
+        max-height: 90vh;
+        overflow-y: auto;
+        box-sizing: border-box;
+      }
+
+      .settings-container h1 {
+        margin-bottom: 8px;
+      }
+
+      .settings-description {
+        color: #aaa;
+        margin-bottom: 30px;
+      }
+
+      .settings-section {
+        background: #2b2b2b;
+        padding: 22px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+      }
+
+      .settings-section h2 {
+        font-size: 20px;
+        margin-bottom: 18px;
+      }
+
+      .settings-item {
+        margin-bottom: 18px;
+      }
+
+      .settings-item label {
+        display: block;
+        margin-bottom: 8px;
+      }
+
+      .settings-item input,
+      .settings-item select {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #555;
+        border-radius: 7px;
+        background: #1f1f1f;
+        color: white;
+        box-sizing: border-box;
+      }
+
+      .settings-button {
+        padding: 11px 20px;
+        background: #10a37f;
+        color: white;
+        border: none;
+        border-radius: 7px;
+        cursor: pointer;
+      }
+
+      .back-button {
+        display: inline-block;
+        margin-top: 20px;
+        color: #10a37f;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="settings-container">
+      <h1>⚙️ Settings</h1>
+      {% with messages = get_flashed_messages(with_categories=true) %} {% for
+      category, message in messages %}
+
+      <div class="alert {{ category }}">{{ message }}</div>
+
+      {% endfor %} {% endwith %}
+      <p class="settings-description">
+        Manage your chatbot account and preferences.
+      </p>
+
+      <section class="settings-section">
+        <h2>Account</h2>
+
+        <div class="settings-item">
+          <label>Full Name</label>
+          <input type="text" value="{{ user['full_name'] }}" readonly />
+        </div>
+
+        <div class="settings-item">
+          <label>Username</label>
+          <input type="text" value="{{ user['username'] }}" readonly />
+        </div>
+
+        <div class="settings-item">
+          <label>Email</label>
+          <input type="email" value="{{ user['email'] }}" readonly />
+        </div>
+      </section>
+      <section class="settings-section">
+        <h2>🔐 Change Password</h2>
+
+        <form method="POST" action="{{ url_for('change_password') }}">
+          <div class="settings-item">
+            <label>Current Password</label>
+            <input
+              type="password"
+              name="current_password"
+              placeholder="Enter current password"
+              required
+            />
+          </div>
+
+          <div class="settings-item">
+            <label>New Password</label>
+            <input
+              type="password"
+              name="new_password"
+              placeholder="Enter new password (minimum 8 characters)"
+              minlength="8"
+              required
+            />
+          </div>
+
+          <div class="settings-item">
+            <label>Confirm New Password</label>
+            <input
+              type="password"
+              name="confirm_password"
+              placeholder="Confirm your new password"
+              minlength="8"
+              required
+            />
+          </div>
+
+          <button type="submit" class="settings-button">Update Password</button>
+        </form>
+      </section>
+
+      <section class="settings-section">
+        <h2>General</h2>
+
+        <div class="settings-item">
+          <label>Theme</label>
+          <select id="theme-setting">
+            <option value="dark">Dark Mode</option>
+            <option value="light">Light Mode</option>
+          </select>
+        </div>
+
+        <div class="settings-item">
+          <label>Language</label>
+          <select id="language-setting">
+            <option value="english">English</option>
+            <option value="hindi">Hindi</option>
+          </select>
+        </div>
+
+        <button class="settings-button" id="save-settings">
+          Save Settings
+        </button>
+      </section>
+
+      <section class="settings-section">
+        <h2>About</h2>
+        <p>Project: AI-Based Chatbot</p>
+        <p>Technology: Python, Flask, HTML, CSS, JavaScript and SQLite</p>
+        <p>Version: 1.0</p>
+      </section>
+
+      <a href="{{ url_for('home') }}" class="back-button">
+        ← Back to Chatbot
+      </a>
+    </div>
+
+    <script>
+      const themeSetting = document.getElementById("theme-setting");
+      const languageSetting = document.getElementById("language-setting");
+      const saveButton = document.getElementById("save-settings");
+
+      // Load saved settings
+      themeSetting.value = localStorage.getItem("chatbot_theme") || "dark";
+      languageSetting.value =
+        localStorage.getItem("chatbot_language") || "english";
+
+      // Apply theme immediately
+      document.body.classList.toggle(
+        "light-theme",
+        themeSetting.value === "light",
+      );
+
+      // Save settings
+      saveButton.addEventListener("click", function () {
+        localStorage.setItem("chatbot_theme", themeSetting.value);
+        localStorage.setItem("chatbot_language", languageSetting.value);
+
+        document.body.classList.toggle(
+          "light-theme",
+          themeSetting.value === "light",
+        );
+
+        alert("Settings saved successfully!");
+      });
+    </script>
+  </body>
+</html>

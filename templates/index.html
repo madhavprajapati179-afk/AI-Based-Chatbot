@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>My AI Chatbot</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <div class="app-container">
+      <!-- SIDEBAR -->
+      <aside class="sidebar" id="sidebar">
+        <!-- Sidebar Header -->
+        <div class="sidebar-header">
+          <h2>🤖 My Chatbot</h2>
+          <button id="sidebar-toggle" title="Close sidebar">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+
+        <!-- New Chat -->
+        <button id="new-chat" class="new-chat-button">
+          <i class="fa-solid fa-pen-to-square"></i>
+          New Chat
+        </button>
+
+        <!-- Sidebar Menu -->
+        <div class="sidebar-menu">
+          <button class="menu-item" id="images-button">
+            <i class="fa-regular fa-image"></i>
+            Images
+          </button>
+
+          <button class="menu-item" id="library-button">
+            <i class="fa-solid fa-book"></i>
+            Library
+          </button>
+
+          <button class="menu-item" id="plugins-button">
+            <i class="fa-solid fa-puzzle-piece"></i>
+            Plugins
+          </button>
+
+          <button class="menu-item" id="more-button">
+            <i class="fa-solid fa-ellipsis"></i>
+            More
+          </button>
+        </div>
+
+        <!-- Chat History -->
+        <div class="history-section">
+          <h3 class="history-heading">Recents</h3>
+
+          <button id="clear-all-chats" class="clear-all-chats">
+            <i class="fa-solid fa-trash-can"></i>
+            Clear All Chats
+          </button>
+          <button id="export-chat" class="export-chat">
+            <i class="fa-solid fa-download"></i>
+            Export Chat
+          </button>
+
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+              type="text"
+              id="history-search"
+              class="history-search"
+              placeholder="Search chats..."
+              autocomplete="off"
+            />
+          </div>
+
+          <div id="chat-history" class="chat-history"></div>
+        </div>
+
+        <!-- Sidebar Bottom Profile -->
+        <div class="sidebar-footer">
+          <button id="profile-button" class="profile-button">
+            <div class="profile-avatar">
+              <i class="fa-solid fa-user"></i>
+            </div>
+
+            <div class="profile-details">
+              <span class="profile-name"> {{ user['full_name'] }} </span>
+
+              <span class="profile-plan"> @{{ user['username'] }} </span>
+            </div>
+
+            <i class="fa-solid fa-ellipsis"></i>
+          </button>
+
+          <!-- Profile Menu -->
+          <div id="profile-menu" class="profile-menu hidden">
+            <button id="settings-button">
+              <i class="fa-solid fa-gear"></i>
+              Settings
+            </button>
+
+            <a href="{{ url_for('logout') }}">
+              <i class="fa-solid fa-right-from-bracket"></i>
+              Log out
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN CHAT AREA -->
+      <main class="main-container">
+        <!-- Chat Header -->
+        <header class="chat-header">
+          <div>
+            <h2>Welcome to My Chatbot</h2>
+            <p>Your Python-powered chatbot assistant</p>
+          </div>
+
+          <div class="header-buttons">
+            <button id="clear-chat" class="clear-button">
+              <i class="fa-solid fa-trash"></i>
+              Clear Chat
+            </button>
+          </div>
+        </header>
+
+        <!-- Chat Messages -->
+        <div id="chat-messages" class="chat-messages"></div>
+
+        <!-- Chat Input -->
+        <form id="chat-form" class="chat-input-area">
+          <input
+            type="text"
+            id="user-input"
+            placeholder="Message My Chatbot..."
+            autocomplete="off"
+            required
+          />
+
+          <button type="submit" id="send-button">
+            <i class="fa-solid fa-paper-plane"></i>
+            Send
+          </button>
+        </form>
+
+        <p class="footer-note">
+          My AI Chatbot | Developed using HTML, CSS, JavaScript and Flask
+        </p>
+      </main>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>

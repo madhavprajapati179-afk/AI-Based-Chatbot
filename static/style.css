@@ -1,0 +1,769 @@
+/* ==================================
+   1. RESET
+================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #212121;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* ==================================
+   2. MAIN LAYOUT
+================================== */
+
+.app-container {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+}
+
+/* ==================================
+   3. SIDEBAR
+================================== */
+
+.sidebar {
+  width: 270px;
+  min-width: 270px;
+  background: #171717;
+  color: #ffffff;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  height: 100vh;
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 8px 22px;
+}
+
+.sidebar-header h2 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+#sidebar-toggle {
+  background: transparent;
+  border: none;
+  color: #cccccc;
+  font-size: 18px;
+  padding: 8px;
+  cursor: pointer;
+  border-radius: 7px;
+}
+
+#sidebar-toggle:hover {
+  background: #303030;
+}
+
+/* ==================================
+   4. NEW CHAT BUTTON
+================================== */
+
+.new-chat-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #252525;
+  color: white;
+  border: none;
+  padding: 13px;
+  border-radius: 9px;
+  font-size: 15px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.new-chat-button:hover {
+  background: #303030;
+}
+
+/* ==================================
+   5. SIDEBAR MENU
+================================== */
+
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 12px;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 12px;
+  color: #dddddd;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  text-align: left;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.menu-item i {
+  width: 20px;
+  font-size: 17px;
+}
+
+.menu-item:hover {
+  background: #292929;
+}
+
+/* ==================================
+   6. CHAT HISTORY
+================================== */
+
+.history-section {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  margin-top: 25px;
+}
+
+.history-heading {
+  color: #aaaaaa;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 12px 8px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 10px;
+  background: #252525;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  color: #aaaaaa;
+}
+
+.history-search {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  font-size: 13px;
+}
+
+.history-search::placeholder {
+  color: #999999;
+}
+
+.history-search:focus {
+  border: none;
+}
+
+/* ==================================
+   7. HISTORY LIST
+================================== */
+
+.chat-history {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px;
+  border-radius: 8px;
+  background: transparent;
+}
+
+.history-item:hover {
+  background: #292929;
+}
+
+.history-item.active {
+  background: #303030;
+}
+
+.history-select {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  color: #dddddd;
+  border: none;
+  padding: 9px 7px;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+.history-delete {
+  background: transparent;
+  color: #aaaaaa;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.history-delete:hover {
+  color: #ff5555;
+}
+
+.no-history {
+  color: #999999;
+  font-size: 13px;
+  text-align: center;
+  padding: 15px 5px;
+}
+
+/* ==================================
+   8. PROFILE SECTION
+================================== */
+
+.sidebar-footer {
+  position: relative;
+  border-top: 1px solid #333333;
+  padding-top: 12px;
+  margin-top: 12px;
+}
+
+.profile-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 7px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  text-align: left;
+}
+
+.profile-button:hover {
+  background: #292929;
+}
+
+.profile-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #9856b5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.profile-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.profile-details strong {
+  font-size: 13px;
+}
+
+.profile-details span {
+  color: #aaaaaa;
+  font-size: 12px;
+}
+
+.profile-name {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile-plan {
+  color: #999999;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ==================================
+   9. PROFILE MENU
+================================== */
+
+.profile-menu {
+  position: absolute;
+  bottom: 65px;
+  left: 0;
+  width: 100%;
+  background: #252525;
+  border: 1px solid #444444;
+  border-radius: 10px;
+  padding: 7px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+  z-index: 10;
+}
+
+.profile-menu button,
+.profile-menu a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  color: #eeeeee;
+  background: transparent;
+  border: none;
+  text-decoration: none;
+  border-radius: 7px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.profile-menu button:hover,
+.profile-menu a:hover {
+  background: #383838;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==================================
+   10. MAIN CHAT AREA
+================================== */
+
+.main-container {
+  flex: 1;
+  min-width: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 25px;
+  background: #212121;
+  color: white;
+}
+
+/* ==================================
+   11. CHAT HEADER
+================================== */
+
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #383838;
+}
+
+.chat-header h2 {
+  color: #ffffff;
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+
+.chat-header p {
+  color: #aaaaaa;
+  font-size: 13px;
+}
+
+.header-buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.clear-button {
+  background: #383838;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.clear-button:hover {
+  background: #505050;
+}
+
+/* ==================================
+   12. CHAT MESSAGES
+================================== */
+
+.chat-messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 25px 10px;
+}
+
+.bot-message {
+  background: #303030;
+  color: #eeeeee;
+  padding: 13px 16px;
+  border-radius: 12px;
+  margin-bottom: 14px;
+  max-width: 80%;
+  width: fit-content;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.user-message {
+  background: #343541;
+  color: white;
+  padding: 13px 16px;
+  border-radius: 12px;
+  margin-bottom: 14px;
+  margin-left: auto;
+  max-width: 80%;
+  width: fit-content;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.message-time {
+  display: block;
+  font-size: 10px;
+  text-align: right;
+  margin-top: 7px;
+  opacity: 0.65;
+}
+
+/* ==================================
+   13. CHAT INPUT
+================================== */
+
+.chat-input-area {
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  background: #303030;
+  border: 1px solid #444444;
+  border-radius: 14px;
+}
+
+#user-input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  background: transparent;
+  color: white;
+  border: none;
+  outline: none;
+  font-size: 15px;
+}
+
+#user-input::placeholder {
+  color: #999999;
+}
+
+#send-button {
+  background: #ffffff;
+  color: #111111;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#send-button:hover {
+  background: #dddddd;
+}
+
+/* ==================================
+   14. FOOTER NOTE
+================================== */
+
+.footer-note {
+  text-align: center;
+  color: #888888;
+  font-size: 10px;
+  margin-top: 10px;
+}
+
+/* ==================================
+   15. SCROLLBAR
+================================== */
+
+.chat-history::-webkit-scrollbar,
+.chat-messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-history::-webkit-scrollbar-thumb,
+.chat-messages::-webkit-scrollbar-thumb {
+  background: #555555;
+  border-radius: 10px;
+}
+
+/* ==================================
+   16. MOBILE RESPONSIVE
+================================== */
+
+@media (max-width: 650px) {
+  .sidebar {
+    width: 210px;
+    min-width: 210px;
+    padding: 12px 8px;
+  }
+
+  .main-container {
+    padding: 12px;
+  }
+
+  .chat-header h2 {
+    font-size: 16px;
+  }
+
+  .chat-header p {
+    font-size: 11px;
+  }
+
+  .clear-button {
+    padding: 8px;
+    font-size: 11px;
+  }
+
+  .bot-message,
+  .user-message {
+    max-width: 95%;
+  }
+
+  #send-button {
+    padding: 10px;
+  }
+}
+
+/* ==================================
+   17. COLLAPSED SIDEBAR
+================================== */
+
+.sidebar.sidebar-collapsed {
+  width: 65px;
+  min-width: 65px;
+  padding: 16px 8px;
+}
+
+.sidebar.sidebar-collapsed .sidebar-header h2,
+.sidebar.sidebar-collapsed .new-chat-button,
+.sidebar.sidebar-collapsed .sidebar-menu,
+.sidebar.sidebar-collapsed .history-section,
+.sidebar.sidebar-collapsed .profile-details,
+.sidebar.sidebar-collapsed .profile-button > i {
+  display: none;
+}
+
+.sidebar.sidebar-collapsed .sidebar-header {
+  justify-content: center;
+  padding: 5px 0 22px;
+}
+
+.sidebar.sidebar-collapsed .profile-button {
+  justify-content: center;
+  padding: 8px 0;
+}
+
+.sidebar.sidebar-collapsed .profile-menu {
+  left: 65px;
+  bottom: 0;
+  width: 190px;
+}
+
+/* ==================================
+   18. LIGHT THEME
+================================== */
+
+body.light-theme {
+  background: #f4f6f9 !important;
+  color: #222 !important;
+}
+
+body.light-theme .sidebar {
+  background: #ffffff !important;
+  color: #222 !important;
+  border-right: 1px solid #ddd;
+}
+
+body.light-theme .main-container {
+  background: #f4f6f9 !important;
+  color: #222 !important;
+}
+
+body.light-theme .chat-header,
+body.light-theme .chat-input-area {
+  background: #ffffff !important;
+  color: #222 !important;
+}
+
+body.light-theme .chat-messages {
+  background: #f4f6f9 !important;
+}
+
+body.light-theme .settings-container {
+  color: #222 !important;
+}
+
+body.light-theme .settings-section {
+  background: #ffffff !important;
+  color: #222 !important;
+}
+
+body.light-theme .settings-description {
+  color: #555 !important;
+}
+
+body.light-theme input,
+body.light-theme select {
+  background: #ffffff !important;
+  color: #222 !important;
+  border-color: #ccc !important;
+}
+
+/* ==================================
+   19. PROFILE BUTTON
+================================== */
+
+#profile-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  text-align: left;
+}
+
+#profile-button:hover {
+  background: #2b2b2b;
+}
+
+/* ==================================
+   20. CHANGE PASSWORD FORM
+================================== */
+
+.settings-section form {
+  width: 100%;
+}
+
+.settings-section input[type="password"] {
+  width: 100%;
+  padding: 13px;
+  margin-top: 5px;
+  border: 1px solid #555;
+  border-radius: 8px;
+  background: #1f1f1f;
+  color: white;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.settings-section input[type="password"]:focus {
+  border-color: #10a37f;
+}
+
+.settings-button {
+  transition: 0.3s ease;
+}
+
+.settings-button:hover {
+  background: #0d8f70;
+  transform: translateY(-1px);
+}
+
+/* ==================================
+   21. SUCCESS AND ERROR MESSAGES
+================================== */
+
+.alert {
+  padding: 12px 15px;
+  margin: 15px 0;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.alert.success {
+  background: #163d30;
+  color: #6ee7b7;
+  border: 1px solid #10a37f;
+}
+
+.alert.error {
+  background: #451f25;
+  color: #ff9999;
+  border: 1px solid #dc3545;
+}
+
+/* ========================================
+   22. CLEAR ALL CHATS BUTTON
+======================================== */
+
+.clear-all-chats {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  margin: 10px 0;
+  background: transparent;
+  color: #ff7777;
+  border: 1px solid #444;
+  border-radius: 8px;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.clear-all-chats:hover {
+  background: #3a2225;
+  border-color: #dc3545;
+  color: #ffaaaa;
+}
+
+.clear-all-chats i {
+  font-size: 14px;
+}
+.export-chat {
+  padding: 9px 14px;
+  background: #10a37f;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: 0.3s;
+}
+
+.export-chat:hover {
+  background: #0d8c6c;
+}
